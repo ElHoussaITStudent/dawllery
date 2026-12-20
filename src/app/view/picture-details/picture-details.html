@@ -1,0 +1,21 @@
+<div class="w3-card w3-white detalls">
+  <img [src]="imatge().url" [alt]="imatge().title" class="foto-detall" />
+
+  <div class="info">
+    <h2>{{ imatge().title }}</h2>
+    <p><b>Lloc:</b> {{ imatge().location }}</p>
+    <p>{{ imatge().description }}</p>
+
+    <div class="botons">
+      <button class="w3-button w3-round cor" (click)="marcarFavorit()">
+        @if (imatge().favorite) {
+          <span class="favorit">♥ Preferida</span>
+        } @else {
+          <span>♡ Marcar preferida</span>
+        }
+      </button>
+
+      <button class="w3-button w3-light-grey w3-round" (click)="tancarDetalls()">Tancar</button>
+    </div>
+  </div>
+</div>

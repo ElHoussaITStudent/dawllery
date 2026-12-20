@@ -1,0 +1,34 @@
+.detalls {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 900px;
+  margin: 20px auto;
+}
+
+.foto-detall {
+  width: 350px;
+  max-width: 100%;
+  height: 240px;
+  object-fit: cover;
+}
+
+.info {
+  flex: 1;
+  min-width: 250px;
+  padding: 15px;
+}
+
+.cor {
+  border: 1px solid #ccc;
+  background: none;
+}
+
+.favorit {
+  color: red;
+}
+
+@media (max-width: 600px) {
+  .foto-detall {
+    width: 100%;
+  }
+}

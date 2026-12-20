@@ -1,0 +1,29 @@
+<div class="w3-card w3-white formulari">
+  <div class="w3-container w3-padding">
+    <h2>Afegir una nova imatge</h2>
+
+    <label>Identificador</label>
+    <input class="w3-input w3-border w3-margin-bottom" type="text" [(ngModel)]="id" placeholder="F011" />
+
+    <label>URL de la imatge</label>
+    <input class="w3-input w3-border w3-margin-bottom" type="text" [(ngModel)]="url" placeholder="https://..." />
+
+    <label>Títol</label>
+    <input class="w3-input w3-border w3-margin-bottom" type="text" [(ngModel)]="title" />
+
+    <label>Lloc</label>
+    <input class="w3-input w3-border w3-margin-bottom" type="text" [(ngModel)]="location" placeholder="Ciutat, país" />
+
+    <label>Descripció</label>
+    <textarea class="w3-input w3-border w3-margin-bottom" rows="3" [(ngModel)]="description"></textarea>
+
+    @if (error != "") {
+      <p class="error">{{ error }}</p>
+    }
+
+    <button class="w3-button w3-blue w3-round" (click)="afegirImatge()">Afegir</button>
+    <button class="w3-button w3-red w3-round" (click)="esborrar()">Esborrar</button>
+    <button class="w3-button w3-light-grey w3-round" (click)="cancelar()">Cancel·lar</button>
+    <button class="w3-button w3-light-grey w3-round" (click)="cancelar()">Tancar</button>
+  </div>
+</div>

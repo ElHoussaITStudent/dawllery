@@ -1,0 +1,46 @@
+<div class="w3-container w3-padding">
+
+  <div class="barra">
+    <input class="w3-input w3-border w3-round" type="text" placeholder="Cerca per títol o localització..." [(ngModel)]="cerca" (ngModelChange)="inici.set(0)" />
+    <button class="w3-button w3-blue w3-round" (click)="obrirFormulari()">Afegir imatge</button>
+  </div>
+
+
+  <div class="carousel">
+    <button class="w3-button w3-light-grey w3-round" (click)="anterior()">Anterior</button>
+
+    <div class="llista">
+      @for (imatge of visibles(); track imatge.id) {
+        <div class="targeta w3-card w3-white" [class.seleccionada]="imatge.id == imatgeSel()?.id" (click)="seleccionar(imatge)">
+          <img [src]="imatge.url" [alt]="imatge.title" class="foto" />
+
+          <div class="w3-container w3-padding">
+            <h4>{{ imatge.title }}</h4>
+            <p class="lloc">{{ imatge.location }}</p>
+
+            <button class="cor" (click)="canviarFavorit(imatge, $event)">
+              @if (imatge.favorite) {
+                <span class="favorit">♥</span>
+              } @else {
+                <span>♡</span>
+              }
+            </button>
+          </div>
+        </div>
+      } @empty {
+        <p>No s'ha trobat cap imatge</p>
+      }
+    </div>
+
+    <button class="w3-button w3-light-grey w3-round" (click)="seguent()">Següent</button>
+  </div>
+
+</div>
+
+@if (imatgeSel()) {
+  <app-picture-details [imatge]="imatgeSel()" (favorit)="canviarFavoritSeleccionat()" (tancar)="tancarDetalls()" />
+}
+
+@if (mostrarFormulari()) {
+  <app-picture-add-form (afegir)="afegirImatge($event)" (tancar)="tancarFormulari()" />
+}
